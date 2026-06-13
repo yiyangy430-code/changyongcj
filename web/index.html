@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>局域网快传</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">无需安装手机 App · 文件不经过公网</p>
+        <h1>局域网快传</h1>
+        <p id="status">正在连接...</p>
+      </div>
+      <span id="clientCount" class="pill">0 台设备</span>
+    </header>
+
+    <section id="login" class="card hidden">
+      <h2>连接电脑</h2>
+      <p>请输入电脑页面显示的 6 位连接码。</p>
+      <div class="row">
+        <input id="code" inputmode="numeric" maxlength="6" placeholder="连接码">
+        <button id="connect">连接</button>
+      </div>
+      <p id="loginError" class="error"></p>
+    </section>
+
+    <div id="content" class="hidden">
+      <section id="hostPanel" class="card host-only hidden">
+        <div class="section-title"><div><h2>手机扫码连接</h2><p>手机与电脑需连接同一 WiFi</p></div></div>
+        <div class="connect-grid">
+          <img src="/api/qr.svg" alt="手机连接二维码">
+          <div>
+            <label>手机访问地址</label><strong id="lanUrl"></strong>
+            <label>手动连接码</label><strong id="accessCode" class="code"></strong>
+            <p class="hint">首次运行若 Windows 防火墙询问，请仅允许“专用网络”。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><div><h2 id="uploadTitle">发送文件到电脑</h2><p id="uploadHint">可一次选择多个文件，将按顺序上传</p></div></div>
+        <input id="fileInput" type="file" multiple>
+        <label for="fileInput" class="file-button">选择文件</label>
+        <div id="uploads"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><div><h2>电脑共享的文件</h2><p>点击即可下载到手机或其他设备</p></div></div>
+        <div id="shared" class="list empty">暂无共享文件</div>
+      </section>
+
+      <section id="receivedPanel" class="card host-only hidden">
+        <div class="section-title">
+          <div><h2>手机传来的文件</h2><p id="directory"></p></div>
+          <div class="actions">
+            <button id="chooseFolder" class="secondary">更改接收目录</button>
+            <button id="openFolder" class="secondary">打开目录</button>
+          </div>
+        </div>
+        <div id="received" class="list empty">暂无接收文件</div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><div><h2>文字快传</h2><p>适合网址、验证码和临时文字</p></div></div>
+        <textarea id="textInput" maxlength="10000" placeholder="输入要发送的文字"></textarea>
+        <button id="sendText">发送文字</button>
+        <div id="texts" class="list empty">暂无文字</div>
+      </section>
+
+      <section class="card host-only hidden danger-zone">
+        <button id="stop" class="danger">停止服务</button>
+      </section>
+    </div>
+  </main>
+  <div id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
